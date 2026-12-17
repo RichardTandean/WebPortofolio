@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+certbot
+.env*
+.DS_Store
+**/.DS_Store
+Dockerfile
+docker-compose*.yml
+nginx.conf
+README.md
