@@ -1,56 +1,38 @@
-import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Gantari } from "next/font/google";
+import { profile, siteUrl } from "@/content/site";
 import "./globals.css";
-import { Nav } from "@/components/nav";
-import { RaypContainer } from "@/components/rayp/rayp-container";
 
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
-const dmSans = DM_Sans({ subsets: ["latin"], variable: "--font-dm-sans" });
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
+const gantari = Gantari({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-gantari",
+});
+
+const title = `${profile.name}, ${profile.jobTitle} in Indonesia`;
 
 export const metadata: Metadata = {
-  title: "Richard Tandean — AI-Driven Software Engineer",
-  description: "AI-Driven Software Engineer specializing in AI implementation, automation, and content creation at scale.",
-  icons: {
-    icon: [
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-    ],
-    apple: "/apple-touch-icon.png",
-    other: [
-      { rel: "android-chrome-192x192", url: "/android-chrome-192x192.png" },
-      { rel: "android-chrome-512x512", url: "/android-chrome-512x512.png" },
-    ],
-  },
-  manifest: "/site.webmanifest",
+  metadataBase: new URL(siteUrl),
+  title,
+  description: profile.summary,
   openGraph: {
-    title: "Richard Tandean — AI-Driven Software Engineer",
-    description: "AI-Driven Software Engineer specializing in AI implementation, automation, and content creation at scale.",
-    url: "https://porto.richardtandean.my.id",
-    siteName: "Richard Tandean",
-    locale: "en_US",
-    type: "website",
+    title,
+    description: profile.summary,
+    url: "/",
+    type: "profile",
+    siteName: profile.name,
+    images: [{ url: "/images/share.jpg", width: 1200, height: 630 }],
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "Richard Tandean — AI-Driven Software Engineer",
-    description: "AI-Driven Software Engineer specializing in AI implementation, automation, and content creation at scale.",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#e3e9e6",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${jakarta.variable} ${dmSans.variable} ${jetbrainsMono.variable} ${dmSans.className}`}>
-        <Nav />
-        <RaypContainer>
-          {children}
-        </RaypContainer>
-      </body>
+    <html lang="en" className={gantari.variable}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

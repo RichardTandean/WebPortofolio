@@ -1,17 +1,16 @@
-const nextConfig = {
-  output: 'standalone',
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: '**',
-      },
-    ],
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60,
-  },
-}
+import type { NextConfig } from "next";
 
-export default nextConfig
+const nextConfig: NextConfig = {
+  output: "standalone",
+  // The site used to be five pages. Old links land on the matching section.
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/#work", permanent: true },
+      { source: "/about", destination: "/#about", permanent: true },
+      { source: "/skills", destination: "/#about", permanent: true },
+      { source: "/contact", destination: "/#contact", permanent: true },
+    ];
+  },
+};
+
+export default nextConfig;

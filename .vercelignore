@@ -1,0 +1,28 @@
+# This file replaces .gitignore when deploying with the Vercel CLI,
+# so private and local files are listed here too.
+.git
+.env*
+*.pem
+/certbot
+/node_modules
+/.next
+/out
+/build
+.DS_Store
+*.tsbuildinfo
+
+# Only used when hosting on a server
+/Dockerfile
+/.dockerignore
+/docker-compose*.yml
+/nginx.conf
+/scripts
+
+# In the public folder but not used by the site
+/public/file/Old1CV_Richard Tandean.pdf
+/public/images/Richard Tandean1.*
+/public/images/birdtec
+/public/images/epic
+/public/images/superfreak
+/public/images/temanhr
+/public/favicon_io
